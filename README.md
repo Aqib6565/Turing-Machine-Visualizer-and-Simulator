@@ -17,6 +17,10 @@ It grew out of dissatisfaction with the tools already available on the internet,
 which are either too inflexible (i.e. limited in their functionality) or sport
 outdated and/or uncomfortable user interfaces.
 
+## 📸 Preview
+![Project Screenshot](./screenshot.png)
+
+
 ## Building from source
 
 In order to build the application yourself, clone the repository and run
