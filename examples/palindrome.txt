@@ -1,0 +1,33 @@
+init goRight
+blank *
+
+accept yes
+reject no
+
+goRight 0 0 R goRight
+goRight 1 1 R goRight
+goRight * * L checkLast
+
+checkLast 0 * L match0
+checkLast 1 * L match1
+checkLast * * R yes
+
+match0 0 0 L match0
+match0 1 1 L match0
+match0 * * R check0
+
+match1 0 0 L match1
+match1 1 1 L match1
+match1 * * R check1
+
+check0 0 * R goRight2
+check0 1 1 R no
+check0 * * R yes
+
+check1 1 * R goRight2
+check1 0 0 R no
+check1 * * R yes
+
+goRight2 0 0 R goRight2
+goRight2 1 1 R goRight2
+goRight2 * * L checkLast

@@ -1,0 +1,17 @@
+init scanR
+blank *
+
+scanR 0 0 R scanR
+scanR 1 1 R scanR
+scanR * * L sub1
+
+sub1 0 1 L sub1
+sub1 1 0 L borrow_done
+sub1 * * R zero
+
+borrow_done 0 0 L borrow_done
+borrow_done 1 1 L borrow_done
+borrow_done * * R halt
+
+zero 1 * R zero
+zero * * R halt

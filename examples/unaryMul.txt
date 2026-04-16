@@ -1,0 +1,51 @@
+init setup
+blank *
+
+setup 1 1 R setup
+setup * * R setup2
+setup2 1 1 R setup2
+setup2 * # L rewind0
+
+rewind0 1 1 L rewind0
+rewind0 # # L rewind0
+rewind0 * * L rewind1
+rewind1 1 1 L rewind1
+rewind1 * * R mark
+
+mark 1 a R skip1
+mark a a R mark
+mark * * L erase_a
+
+skip1 1 1 R skip1
+skip1 * * R copy
+
+copy 1 b R find_hash
+copy b b R copy
+copy # # L restore
+
+find_hash 1 1 R find_hash
+find_hash b b R find_hash
+find_hash # # R append
+
+append 1 1 R append
+append * 1 L return
+
+return 1 1 L return
+return # # L return2
+return2 b b L return2
+return2 1 1 L return2
+return2 * * R copy
+
+restore b 1 L restore
+restore * * L rewind_mark
+
+rewind_mark 1 1 L rewind_mark
+rewind_mark a a L rewind_mark
+rewind_mark * * R mark
+
+erase_a a * L erase_a
+erase_a * * R erase_second
+
+erase_second * * R erase_second
+erase_second 1 * R erase_second
+erase_second # * R halt

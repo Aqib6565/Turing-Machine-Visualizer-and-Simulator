@@ -1,0 +1,10 @@
+init goRight
+blank *
+
+goRight 0 0 R goRight
+goRight 1 1 R goRight
+goRight * * L flip
+
+flip 0 1 L flip
+flip 1 0 L flip
+flip * * R halt

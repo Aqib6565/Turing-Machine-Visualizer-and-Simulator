@@ -1,0 +1,218 @@
+init S0
+blank *
+
+S0 0 0 R S0
+S0 1 1 R S0
+S0 * * R S1
+
+S1 0 0 R S1
+S1 1 1 R S1
+S1 * # R W1
+
+W1 * 0 R W2
+W2 * 0 R W3
+W3 * 0 R W4
+W4 * 0 R W5
+W5 * 0 R W6
+W6 * 0 R W7
+W7 * 0 L RW
+
+RW 0 0 L RW
+RW 1 1 L RW
+RW # # L RW
+RW x x L RW
+RW * * R M0
+
+M0 x x R M0
+M0 0 x R D0
+M0 1 x R D1
+M0 # * R XS
+
+D0 0 0 R D0
+D0 1 1 R D0
+D0 x x R D0
+D0 # # R DR0
+
+DR0 0 0 R DR0
+DR0 1 1 R DR0
+DR0 * 0 L RW
+
+D1 0 0 R D1
+D1 1 1 R D1
+D1 x x R D1
+D1 # # R DR1
+
+DR1 0 0 R DR1
+DR1 1 1 R DR1
+DR1 * 0 L GA
+
+GA 0 0 L GA
+GA 1 1 L GA
+GA u u L GA
+GA v v L GA
+GA # # L GB
+
+GB x x L GB
+GB 0 0 L GB
+GB 1 1 L GB
+GB * * L F0
+
+F0 p p L F0
+F0 q q L F0
+F0 0 p R N0
+F0 1 q R N1
+F0 * * R U0
+
+F1 p p L F1
+F1 q q L F1
+F1 0 p R NC0
+F1 1 q R NC1
+F1 * * R PC
+
+N0 p p R N0
+N0 q q R N0
+N0 * * R NB0
+
+NB0 x x R NB0
+NB0 0 0 R NB0
+NB0 1 1 R NB0
+NB0 # # R R00
+
+N1 p p R N1
+N1 q q R N1
+N1 * * R NB1
+
+NB1 x x R NB1
+NB1 0 0 R NB1
+NB1 1 1 R NB1
+NB1 # # R R10
+
+NC0 p p R NC0
+NC0 q q R NC0
+NC0 * * R NCB0
+
+NCB0 x x R NCB0
+NCB0 0 0 R NCB0
+NCB0 1 1 R NCB0
+NCB0 # # R R01
+
+NC1 p p R NC1
+NC1 q q R NC1
+NC1 * * R NCB1
+
+NCB1 x x R NCB1
+NCB1 0 0 R NCB1
+NCB1 1 1 R NCB1
+NCB1 # # R R11
+
+R00 0 0 R R00
+R00 1 1 R R00
+R00 u u L E00
+R00 v v L E00
+R00 * * L E00
+
+E00 0 u L B0
+E00 1 v L B0
+
+R01 0 0 R R01
+R01 1 1 R R01
+R01 u u L E01
+R01 v v L E01
+R01 * * L E01
+
+E01 0 v L B0
+E01 1 u L B1
+
+R10 0 0 R R10
+R10 1 1 R R10
+R10 u u L E10
+R10 v v L E10
+R10 * * L E10
+
+E10 0 v L B0
+E10 1 u L B1
+
+R11 0 0 R R11
+R11 1 1 R R11
+R11 u u L E11
+R11 v v L E11
+R11 * * L E11
+
+E11 0 u L B1
+E11 1 v L B1
+
+B0 0 0 L B0
+B0 1 1 L B0
+B0 u u L B0
+B0 v v L B0
+B0 # # L BK0
+
+BK0 x x L BK0
+BK0 0 0 L BK0
+BK0 1 1 L BK0
+BK0 * * L F0
+
+B1 0 0 L B1
+B1 1 1 L B1
+B1 u u L B1
+B1 v v L B1
+B1 # # L BK1
+
+BK1 x x L BK1
+BK1 0 0 L BK1
+BK1 1 1 L BK1
+BK1 * * L F1
+
+PC p p R PC
+PC q q R PC
+PC * * R PCB
+
+PCB x x R PCB
+PCB 0 0 R PCB
+PCB 1 1 R PCB
+PCB # # R PCR
+
+PCR 0 0 R PCR
+PCR 1 1 R PCR
+PCR u u L PCA
+PCR v v L PCA
+PCR * * L PCA
+
+PCA 0 1 L UA
+PCA 1 0 L PCA
+
+UA 0 0 L UA
+UA 1 1 L UA
+UA u u L UA
+UA v v L UA
+UA # # L UA
+UA x x L UA
+UA p 0 L UA
+UA q 1 L UA
+UA * * L UB
+
+UB * * R U0
+UB 0 0 L UA
+UB 1 1 L UA
+UB p 0 L UA
+UB q 1 L UA
+
+U0 * * R U0
+U0 0 0 R U0
+U0 1 1 R U0
+U0 p 0 R U0
+U0 q 1 R U0
+U0 x x R U0
+U0 # # R URR
+
+URR u 0 R URR
+URR v 1 R URR
+URR 0 0 R URR
+URR 1 1 R URR
+URR * * L RW
+
+XS 0 * R XS
+XS 1 1 N halt
+XS * * L X0
+
+X0 * 0 N halt
